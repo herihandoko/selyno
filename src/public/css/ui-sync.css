@@ -873,3 +873,112 @@ html[data-theme="light"] .premium-cta::after {
         height: 15px;
     }
 }
+
+/* Light theme for the public homepage. These pages pin dark colors
+   that would otherwise ignore the theme switch. */
+html[data-theme="light"] body:has(.fidelity-hero) {
+    background: #f5f7fc;
+    color: #18243a;
+    --bg: #f5f7fc;
+    --panel: #ffffff;
+    --panel2: #e9eef8;
+    --line: #d5deea;
+    --text: #18243a;
+    --muted: #52617a;
+    --surface: #ffffff;
+}
+
+html[data-theme="light"] body:has(.fidelity-hero) .site-header.qa-public {
+    background: #f5f7fce6;
+}
+
+html[data-theme="light"] body:has(.fidelity-hero) :is(.brand, .brand-light, .main-nav a, .main-nav summary),
+html[data-theme="light"] .menu-toggle {
+    color: #18243a;
+}
+
+html[data-theme="light"] body:has(.fidelity-hero) :is(.main-nav a, .main-nav summary):hover,
+html[data-theme="light"] .site-footer a:hover {
+    color: #5148d8;
+}
+
+html[data-theme="light"] .site-header .language-switch {
+    background: #ffffff;
+    border-color: #d5deea;
+}
+
+html[data-theme="light"] .language-switch a {
+    color: #18243a;
+}
+
+html[data-theme="light"] .language-switch a[aria-current="true"] {
+    background: #5148d8;
+    color: #ffffff;
+}
+
+html[data-theme="light"] .hero.fidelity-hero:has(.human-hero) h1,
+html[data-theme="light"] body:has(.fidelity-hero) .section-heading h2 {
+    color: #18243a;
+}
+
+html[data-theme="light"] .fidelity-hero .hero-lead,
+html[data-theme="light"] body:has(.fidelity-hero) .product-info p {
+    color: #52617a;
+}
+
+html[data-theme="light"] .fidelity-secondary {
+    background: #ffffff;
+    color: #18243a;
+    border-color: #c9bfff;
+}
+
+html[data-theme="light"] .fidelity-hero .human-hero:after {
+    background:
+        linear-gradient(90deg, #f5f7fc 0%, #f5f7fccc 16%, transparent 45%),
+        linear-gradient(0deg, #f5f7fc44, transparent 20%);
+}
+
+html[data-theme="light"] body:has(.fidelity-hero) .products-section {
+    background: #f5f7fc;
+}
+
+html[data-theme="light"] body:has(.fidelity-hero) .product-card {
+    background: #ffffff;
+    border-color: #d5deea;
+    color: #18243a;
+}
+
+html[data-theme="light"] body:has(.fidelity-hero) .product-grid .card-link {
+    color: #5148d8;
+}
+
+.prototype-page .product-card {
+    min-height: 0;
+}
+
+html[data-theme="light"] .prototype-page .product-card {
+    background: #ffffff;
+    border-color: #d5deea;
+    color: #18243a;
+}
+
+html[data-theme="light"] .prototype-page .product-card h2,
+html[data-theme="light"] .prototype-page .product-card h2 a {
+    color: #18243a;
+}
+
+html[data-theme="light"] .prototype-page .product-card p,
+html[data-theme="light"] .prototype-page > p {
+    color: #52617a;
+}
+
+html[data-theme="light"] .prototype-page .product-thumbnail {
+    background: #f3f6fb;
+    border-color: #d5deea;
+}
+
+@media (max-width: 760px) {
+    html[data-theme="light"] .fidelity-hero .human-hero:after {
+        background: linear-gradient(0deg, #f5f7fc66, transparent);
+    }
+}

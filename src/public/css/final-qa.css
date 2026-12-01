@@ -1,0 +1,7 @@
+/* v1.9.11: preserve approved hero and authentication composition. */
+:focus-visible{outline:2px solid #818cf8;outline-offset:4px}
+.site-header.qa-public{position:sticky;top:0;z-index:40;background:var(--bg,#090d18);backdrop-filter:blur(16px)}
+body:has(.fidelity-hero) .site-header.qa-public{background:#0d1222f2}
+.qa-products{position:relative}.qa-products summary{cursor:pointer;list-style:none}.qa-products summary::-webkit-details-marker{display:none}.qa-products summary:after{content:' ▾'}.qa-products[open] .qa-mega{display:grid}.qa-mega{position:absolute;top:calc(100% + 16px);left:0;display:none;grid-template-columns:repeat(3,minmax(110px,1fr));gap:8px;width:min(480px,85vw);padding:16px;border:1px solid #43516d;border-radius:16px;background:#111a2b;color:#e8edff;box-shadow:0 16px 36px #0005}.qa-mega a{padding:8px;border-radius:8px}.qa-mega a:hover{background:#26355c}.qa-mega a:first-child{grid-column:1/-1;font-weight:700}
+@media(max-width:760px){.qa-mega{position:static;width:100%;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));box-shadow:none}.site-header.qa-public{gap:8px}.site-header.qa-public #theme-selector{max-width:90px}.fidelity-hero .hero-actions{flex-wrap:wrap}.fidelity-auth .auth-inner{width:100%;box-sizing:border-box}.fidelity-login-brand{font-size:18px}.fidelity-auth .auth-options{flex-wrap:wrap}.fidelity-hero .human-card{max-width:85%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

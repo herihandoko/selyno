@@ -1,0 +1,3 @@
+# v1.9.4 — CMS Administrator Mockup
+
+Run `python3 -m http.server 8765` from the project root and open `/preview/cms.html`. The CMS has a dashboard, searchable product inventory, categories, sample leads, SEO checklist and module placeholders. Language and theme preferences are local only. Existing customer portal prototypes are retained but public marketing sign-in CTA is removed where matched. This is a public local UI preview, not a secured CMS. No database, Filament installation, authentication, CRUD, email or analytics integration. Product editing is next (v1.9.5). Browser and Laravel runtime not verified.

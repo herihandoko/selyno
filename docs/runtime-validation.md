@@ -1,0 +1,5 @@
+# v2.0.1 — runtime validation preparation
+Fresh local install only. Docker/Composer unavailable in authoring environment; no runtime pass claimed.
+Use a new directory, copy .env.docker.example to .env and change both database passwords. Run bash scripts/bootstrap.sh. Then bash scripts/validate-runtime.sh. Existing installs: back up database and source; do not overwrite src or rerun bootstrap. To use doctor on existing installs, manually merge its command from overlay/routes/console.php into src/routes/console.php and align environment settings. Do not replace existing credentials or APP_KEY.
+Manual acceptance: login at /admin/login, verify 12 seeded products, create/edit a test category and product, confirm non-admin access denied, verify queue container stays running. Public site and custom login remain deferred.
+Local storage permissions are deliberately permissive for bind mounts; production requires restricted ownership. Redis is internal and unauthenticated in this local configuration. No production deployment.

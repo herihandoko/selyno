@@ -1,0 +1,2 @@
+<?php
+return ['turnstile_enabled'=>env('SELYNO_TURNSTILE_ENABLED',false),'turnstile_site_key'=>env('SELYNO_TURNSTILE_SITE_KEY',''),'turnstile_secret'=>env('SELYNO_TURNSTILE_SECRET',''),'turnstile_hostname'=>env('SELYNO_TURNSTILE_HOSTNAME',''),'indexnow_enabled'=>env('SELYNO_INDEXNOW_ENABLED',false),'indexnow_key'=>env('SELYNO_INDEXNOW_KEY',''),'indexable'=>env('SELYNO_INDEXABLE',false),'email_automation'=>env('SELYNO_EMAIL_AUTOMATION',false),'email_daily_limit'=>(int)env('SELYNO_EMAIL_DAILY_LIMIT',100)];

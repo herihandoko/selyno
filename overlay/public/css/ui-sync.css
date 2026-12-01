@@ -1,0 +1,874 @@
+/* v2.3.9: adapt frozen v1.9.11 visual tokens to live Laravel markup. */
+:root{--font:'Plus Jakarta Sans',system-ui,sans-serif;--display:var(--font)}
+.site-header .language-switch{display:inline-flex;flex-shrink:0;align-items:center;border:1px solid #3c4968;border-radius:30px;background:#11182b;overflow:hidden}
+.language-switch a{padding:8px 18px;color:#fff;font-size:13px;font-weight:600;border-radius:30px}.language-switch a[aria-current=true]{background:#5348dc}
+.site-header #theme-selector{font:inherit;font-size:11px;max-width:105px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:6px}
+body:has(.fidelity-hero) .site-header.qa-public{position:relative;background:transparent;z-index:40}.fidelity-hero .hero-copy{width:46%}.fidelity-hero .hero-copy h1{font-weight:800}.fidelity-hero .human-hero{inset:0 0 0 34%}.fidelity-hero .human-card{pointer-events:none}.fidelity-hero .human-card.two{min-width:170px}.fidelity-hero .human-card.three{max-width:235px}.fidelity-hero .hero-actions{flex-wrap:wrap}.fidelity-hero .hero-lead{max-width:520px}
+body:has(.fidelity-hero) .product-grid .product-thumbnail{object-fit:contain}body:has(.fidelity-hero) .product-grid .product-card{min-width:0}.product-card .product-icon{object-fit:contain;width:42px;height:42px}.product-card h3,.product-card p{overflow-wrap:anywhere}.product-card .product-info{min-width:0}.marketplace-grid .product-card{background:var(--panel);border:1px solid var(--line);border-radius:20px}.catalog-controls input,.catalog-controls select{background:var(--panel);color:var(--text)}.prototype-page,.product-landing{min-height:55vh}.prose-safe{white-space:pre-wrap;line-height:1.8}.landing-hero figure{min-width:0;margin:0}.landing-hero figure img{width:100%;height:auto;border-radius:16px}.landing-section details{padding:14px 18px;border:1px solid var(--line);border-radius:12px;margin:10px 0}.site-footer{color:var(--muted)}
+.fidelity-auth.human-auth{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);padding-top:110px;align-items:center}.fidelity-auth .auth-art{align-self:start;padding-top:60px}.fidelity-auth .auth-art>img{object-position:60% center}.fidelity-auth .auth-inner{width:100%;max-width:560px}.fidelity-auth .auth-art .human-card{left:44%;width:15%;min-width:150px}.fidelity-auth .auth-content{min-height:0}.fidelity-auth .auth-form input{width:100%}.fidelity-auth .auth-options input[type=checkbox]{width:auto}.fidelity-auth .auth-password{display:block;position:relative}.fidelity-auth .auth-reveal{color:#c8d2ed}.fidelity-auth .auth-inner h1{margin-top:0}.fidelity-auth .auth-form>label{position:relative}.fidelity-auth .auth-art h2{font-weight:800}.fidelity-auth .auth-form .button{width:100%}.fidelity-auth .auth-inner [role=alert]{overflow-wrap:anywhere}
+html[data-theme=light] body:not(:has(.fidelity-hero)):not(:has(.fidelity-auth)) .main-nav,html[data-theme=light] body:not(:has(.fidelity-hero)):not(:has(.fidelity-auth)) .site-footer{color:#52617a}html[data-theme=light] .prototype-panel{background:var(--panel);color:var(--text)}
+@media(max-width:1000px){.fidelity-auth.human-auth{grid-template-columns:1fr 1fr}.fidelity-auth .auth-art .human-card{display:none}.site-header .main-nav{gap:18px}.site-header .language-switch a{padding:7px 12px}}
+@media(max-width:900px){.fidelity-auth.human-auth{display:block;padding:28px 5% 50px;margin-top:0;min-height:calc(100vh - 80px)}.fidelity-auth .auth-art{display:none}.fidelity-auth .auth-inner{margin:auto}}
+@media(max-width:760px){.fidelity-hero .hero-copy{width:100%}.fidelity-hero .human-hero{inset:auto}.site-header .language-switch a{padding:6px 10px}.site-header #theme-selector{max-width:70px}.site-header .brand{font-size:16px}.site-header .brand-light{font-size:9px}.site-header .main-nav.open{z-index:50}.fidelity-hero .human-card.two{min-width:130px}.fidelity-hero .human-card.three{display:none}.site-header .brand-mark{width:30px;height:30px}.fidelity-auth .auth-inner{padding:24px}.fidelity-auth .auth-art{display:none}}
+body:has(.fidelity-hero) .brand-light,body:has(.fidelity-auth) .brand-light{font-size:inherit;letter-spacing:0;margin-left:5px}body:has(.fidelity-hero) .main-nav summary{color:white;font-size:16px}.fidelity-auth .auth-art h2 .gradient-text{background:linear-gradient(100deg,#2cb5ef,#a650e9);background-clip:text;-webkit-text-fill-color:transparent}.fidelity-auth .auth-form input:not([type=checkbox]){padding-right:18px}.fidelity-auth .auth-password input:not([type=checkbox]){padding-right:75px}.fidelity-auth .auth-art .human-card{box-sizing:border-box}.fidelity-auth .auth-art .metric{gap:7px}.fidelity-auth .auth-art .metric em{font-size:12px}.fidelity-auth .auth-art .metric span{min-width:0}.fidelity-auth .auth-art .metric strong{font-size:18px}
+@media(max-width:760px){body:has(.fidelity-hero) .site-header .brand,body:has(.fidelity-auth) .site-header .brand{font-size:16px}body:has(.fidelity-hero) .site-header .brand-light,body:has(.fidelity-auth) .site-header .brand-light{font-size:inherit}.site-header.qa-public{flex-wrap:wrap;height:auto;min-height:72px}.site-header.qa-public .main-nav.open{width:100%}}
+/* Administrator Login - Form Spacing Fix */
+.fidelity-auth .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fidelity-auth .auth-form > label {
+    display: block;
+    margin: 0;
+}
+
+.fidelity-auth .auth-form .auth-options {
+    margin: 0;
+    padding: 0;
+}
+
+.fidelity-auth .auth-form > .button-primary {
+    margin-top: 4px;
+}
+
+.fidelity-auth .fidelity-back {
+    display: block;
+    margin-top: 28px;
+    text-align: center;
+}
+
+@media (max-width: 576px) {
+    .fidelity-auth .auth-form {
+        gap: 16px;
+    }
+}
+
+/* ========================================
+   SELYNO Labs - Premium Header Branding
+   ======================================== */
+
+   .site-header.qa-public .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-header.qa-public .brand-mark {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* SELYNO */
+.site-header.qa-public .brand > span {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 1px;
+}
+
+/* LABS */
+.site-header.qa-public .brand .brand-light {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 5px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation */
+.site-header.qa-public .main-nav {
+    gap: 36px;
+}
+
+.site-header.qa-public .main-nav a,
+.site-header.qa-public .main-nav summary {
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.site-header.qa-public .main-nav a:hover,
+.site-header.qa-public .main-nav summary:hover {
+    color: #9185ff;
+}
+
+/* Desktop */
+@media (min-width: 1001px) {
+    .site-header.qa-public {
+        height: 80px;
+        min-height: 80px;
+        align-items: center;
+    }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .site-header.qa-public .brand {
+        gap: 8px;
+    }
+
+    .site-header.qa-public .brand-mark {
+        width: 28px;
+        height: 28px;
+    }
+
+    .site-header.qa-public .brand > span {
+        font-size: 17px;
+        gap: 3px;
+    }
+
+    .site-header.qa-public .brand .brand-light {
+        font-size: 8px;
+        letter-spacing: 4px;
+    }
+
+    .site-header.qa-public .main-nav {
+        gap: 16px;
+    }
+}
+
+/* =========================================
+   SELYNO Labs - Premium Closing CTA
+   ========================================= */
+
+   .closing-section.premium-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    width: calc(100% - 48px);
+    max-width: 1200px;
+    margin: 64px auto 80px;
+    padding: 64px 32px 40px;
+
+    text-align: center;
+    border: 1px solid #343e60;
+    border-radius: 28px;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 0%,
+            rgba(59, 130, 246, .16),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 90% 100%,
+            rgba(139, 92, 246, .18),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #111b30,
+            #14182c 50%,
+            #211a38
+        );
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .15);
+}
+
+/* Subtle grid pattern */
+.premium-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(148, 163, 255, .045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(148, 163, 255, .045) 1px,
+            transparent 1px
+        );
+
+    background-size: 32px 32px;
+}
+
+.premium-cta .closing-orb {
+    opacity: .6;
+    z-index: -1;
+}
+
+/* Eyebrow */
+.premium-cta .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 9px 16px;
+    border: 1px solid rgba(129, 140, 248, .25);
+    border-radius: 30px;
+
+    background: rgba(129, 140, 248, .08);
+    color: #b3bde0;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.premium-cta .cta-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #9185ff;
+    box-shadow: 0 0 12px #9185ff;
+}
+
+/* Heading */
+.closing-section.premium-cta h2 {
+    margin: 28px 0 20px;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -2.5px;
+    color: #f8fafc;
+}
+
+.premium-cta .gradient-text {
+    background: linear-gradient(
+        100deg,
+        #398aff,
+        #9960ff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Description */
+.closing-section.premium-cta p {
+    max-width: 580px;
+    margin: 0 auto 30px;
+    color: #a4b0c8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Action buttons */
+.premium-cta-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.premium-cta-actions .button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
+}
+
+.premium-cta-actions .button-primary {
+    background: linear-gradient(
+        110deg,
+        #536ff1,
+        #8057df
+    );
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, .25);
+}
+
+.premium-cta-actions .premium-cta-secondary {
+    background: rgba(15, 23, 42, .4);
+    border: 1px solid #48516f;
+    color: #e2e8f0;
+}
+
+.premium-cta-actions .button:hover {
+    transform: translateY(-3px);
+}
+
+.premium-cta-actions .premium-cta-secondary:hover {
+    background: rgba(129, 140, 248, .12);
+    border-color: #818cf8;
+}
+
+/* Bottom tagline */
+.premium-cta-tagline {
+    margin-top: 36px;
+    color: #8e9aba;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+}
+
+/* Light mode */
+html[data-theme="light"] .closing-section.premium-cta {
+    background:
+        radial-gradient(
+            ellipse at 90% 100%,
+            rgba(139, 92, 246, .12),
+            transparent 55%
+        ),
+        linear-gradient(135deg, #f0f5ff, #f5f0ff);
+
+    border-color: #d9def0;
+}
+
+html[data-theme="light"] .premium-cta h2 {
+    color: #172033;
+}
+
+html[data-theme="light"] .premium-cta p,
+html[data-theme="light"] .premium-cta .eyebrow,
+html[data-theme="light"] .premium-cta-tagline {
+    color: #52617a;
+}
+
+html[data-theme="light"] .premium-cta-secondary {
+    background: #fff;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .closing-section.premium-cta {
+        width: calc(100% - 32px);
+        margin: 40px auto;
+        padding: 40px 20px 28px;
+        border-radius: 20px;
+    }
+
+    .premium-cta .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .closing-section.premium-cta h2 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+
+    .premium-cta-actions {
+        flex-direction: column;
+    }
+
+    .premium-cta-actions .button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .premium-cta-tagline {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .premium-cta-actions .button {
+        transition: none;
+    }
+
+    .premium-cta-actions .button:hover {
+        transform: none;
+    }
+}
+
+/* =========================================
+   SELYNO Labs - Premium Our Approach
+   ========================================= */
+
+   .premium-approach {
+    position: relative;
+    box-sizing: border-box;
+
+    width: calc(100% - 48px);
+    max-width: 1200px;
+    margin: 64px auto;
+    padding: 64px 0;
+
+    border-top: 1px solid rgba(148, 163, 184, .18);
+    border-bottom: 1px solid rgba(148, 163, 184, .18);
+
+    --approach-title: #f8fafc;
+    --approach-muted: #94a3b8;
+    --approach-card: #151e30;
+    --approach-border: #2c3850;
+}
+
+/* Heading */
+
+.approach-heading {
+    max-width: 720px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.approach-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+
+    border: 1px solid rgba(129, 140, 248, .25);
+    border-radius: 30px;
+    background: rgba(129, 140, 248, .08);
+
+    color: var(--approach-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.approach-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #9185ff;
+    box-shadow: 0 0 10px #9185ff;
+}
+
+.approach-heading h2 {
+    margin: 24px 0 18px;
+    color: var(--approach-title);
+    font-size: clamp(34px, 4vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.approach-heading .gradient-text {
+    background: linear-gradient(100deg, #398aff, #9960ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.approach-heading p {
+    max-width: 580px;
+    margin: 0 auto;
+    color: var(--approach-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Feature grid */
+
+.approach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Feature cards */
+
+.approach-card {
+    position: relative;
+    box-sizing: border-box;
+    padding: 28px;
+    overflow: hidden;
+
+    background: var(--approach-card);
+    border: 1px solid var(--approach-border);
+    border-radius: 18px;
+
+    transition: transform .25s ease,
+                border-color .25s ease,
+                box-shadow .25s ease;
+}
+
+.approach-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(129, 140, 248, .6);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .12);
+}
+
+.approach-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--approach-border);
+}
+
+/* Icons */
+
+.approach-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.approach-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.approach-icon.icon-blue {
+    background: rgba(59, 130, 246, .12);
+    color: #6598ff;
+}
+
+.approach-icon.icon-purple {
+    background: rgba(168, 85, 247, .12);
+    color: #a78bfa;
+}
+
+.approach-icon.icon-indigo {
+    background: rgba(99, 102, 241, .12);
+    color: #818cf8;
+}
+
+.approach-number {
+    color: var(--approach-muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.approach-card h3 {
+    margin: 0 0 12px;
+    color: var(--approach-title);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.approach-card p {
+    margin: 0;
+    color: var(--approach-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Light mode */
+
+html[data-theme="light"] .premium-approach {
+    --approach-title: #172033;
+    --approach-muted: #52617a;
+    --approach-card: #ffffff;
+    --approach-border: #dce3ef;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .approach-grid {
+        gap: 16px;
+    }
+
+    .approach-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .premium-approach {
+        width: calc(100% - 32px);
+        margin: 40px auto;
+        padding: 40px 0;
+    }
+
+    .approach-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .approach-heading {
+        margin-bottom: 30px;
+    }
+
+    .approach-heading h2 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .approach-card {
+        transition: none;
+    }
+
+    .approach-card:hover {
+        transform: none;
+    }
+}
+
+/* =========================================
+   SELYNO Labs - Closing CTA Visual Refinement
+   ========================================= */
+
+   .closing-section.premium-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: calc(100% - 48px);
+    max-width: 1200px;
+
+    margin: 64px auto;
+    padding: 72px 32px 44px;
+
+    border: 1px solid rgba(129, 140, 248, .25);
+    border-radius: 28px;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(59, 130, 246, .22),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(139, 92, 246, .22),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #111d34,
+            #14182c 50%,
+            #211a38
+        );
+
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, .18),
+        inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+/* Grid pattern - lebih subtle */
+
+.closing-section.premium-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(148, 163, 255, .025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(148, 163, 255, .025) 1px,
+            transparent 1px
+        );
+
+    background-size: 32px 32px;
+}
+
+/* Decorative curved lines */
+
+.closing-section.premium-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url('../images/cta-pattern.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    opacity: .85;
+}
+
+/* Disable previous decorative orb */
+
+.premium-cta .closing-orb {
+    display: none;
+}
+
+/* Heading */
+
+.closing-section.premium-cta h2 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -2.5px;
+    margin: 28px 0 20px;
+}
+
+/* Primary button glow */
+
+.premium-cta-actions .button-primary {
+    background: linear-gradient(
+        110deg,
+        #536ff1,
+        #8057df
+    );
+
+    box-shadow:
+        0 8px 24px rgba(99, 102, 241, .3),
+        inset 0 1px 0 rgba(255, 255, 255, .15);
+}
+
+.premium-cta-actions .button-primary:hover {
+    box-shadow:
+        0 12px 32px rgba(99, 102, 241, .4);
+}
+
+/* Light mode */
+
+html[data-theme="light"] .closing-section.premium-cta {
+    background:
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(59, 130, 246, .12),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(139, 92, 246, .12),
+            transparent 45%
+        ),
+        linear-gradient(135deg, #f0f5ff, #f5f0ff);
+
+    border-color: #d9def0;
+}
+
+html[data-theme="light"] .premium-cta::after {
+    opacity: .4;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .closing-section.premium-cta {
+        width: calc(100% - 32px);
+        margin: 40px auto;
+        padding: 44px 20px 32px;
+        border-radius: 20px;
+    }
+
+    .closing-section.premium-cta h2 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+
+    .closing-section.premium-cta::after {
+        opacity: .35;
+    }
+}
+
+/* =========================================
+   SELYNO Labs - Icon Theme Switcher
+   ========================================= */
+
+   .theme-icon-switcher {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 3px;
+    padding: 4px;
+
+    border: 1px solid #303b52;
+    border-radius: 50px;
+    background: #151c2c;
+}
+
+.theme-icon-switcher .theme-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #94a3b8;
+
+    cursor: pointer;
+    transition: background .2s ease,
+                color .2s ease,
+                transform .2s ease;
+}
+
+.theme-icon-btn svg {
+    width: 17px;
+    height: 17px;
+    pointer-events: none;
+}
+
+.theme-icon-switcher .theme-icon-btn:hover {
+    background: rgba(129, 140, 248, .12);
+    color: #a5b4fc;
+}
+
+.theme-icon-switcher .theme-icon-btn.is-active {
+    background: #6355df;
+    color: #ffffff;
+    box-shadow: 0 3px 12px rgba(99, 85, 223, .25);
+}
+
+.theme-icon-btn:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+}
+
+/* Light mode */
+
+html[data-theme="light"] .theme-icon-switcher {
+    background: #f1f5f9;
+    border-color: #dce3ef;
+}
+
+html[data-theme="light"] .theme-icon-btn:not(.is-active) {
+    color: #64748b;
+}
+
+/* Hide original dropdown after enhancement */
+
+select.theme-select-enhanced {
+    display: none !important;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .theme-icon-switcher {
+        padding: 3px;
+        gap: 2px;
+    }
+
+    .theme-icon-switcher .theme-icon-btn {
+        width: 28px;
+        height: 28px;
+    }
+
+    .theme-icon-btn svg {
+        width: 15px;
+        height: 15px;
+    }
+}

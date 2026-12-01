@@ -1,0 +1,2 @@
+# v1.9.9.1 — Design fidelity correction
+Reworked homepage and admin login HTML and Blade with full-bleed photography, reference-aligned typography, floating cards, CTA, login glass panel and mobile rules. Uses existing workspace photo (not identical to reference login photograph). The two pages intentionally use dark styling. Other authentication pages retain previous styling. CMS and demo behavior preserved; no backend authentication. Browser screenshot attempt timed out; visual parity not verified. Existing localization is partial. 

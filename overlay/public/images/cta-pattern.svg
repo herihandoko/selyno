@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="500"
+     viewBox="0 0 1200 500">
+
+    <defs>
+        <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#398aff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#398aff" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+        </linearGradient>
+
+        <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9960ff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#9960ff" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#9960ff" stop-opacity="0"/>
+        </linearGradient>
+
+        <path id="left-line"
+              d="M-220 0 C-40 160 20 340 350 550"/>
+
+        <path id="right-line"
+              d="M850 -100 C900 140 1080 220 1400 300"/>
+    </defs>
+
+    <g fill="none" stroke="url(#blue)" stroke-width="1.2">
+        <use href="#left-line"/>
+        <use href="#left-line" transform="translate(24 0)"/>
+        <use href="#left-line" transform="translate(48 0)"/>
+        <use href="#left-line" transform="translate(72 0)"/>
+        <use href="#left-line" transform="translate(96 0)"/>
+        <use href="#left-line" transform="translate(120 0)"/>
+        <use href="#left-line" transform="translate(144 0)"/>
+        <use href="#left-line" transform="translate(168 0)"/>
+    </g>
+
+    <g fill="none" stroke="url(#purple)" stroke-width="1.2">
+        <use href="#right-line"/>
+        <use href="#right-line" transform="translate(24 0)"/>
+        <use href="#right-line" transform="translate(48 0)"/>
+        <use href="#right-line" transform="translate(72 0)"/>
+        <use href="#right-line" transform="translate(96 0)"/>
+        <use href="#right-line" transform="translate(120 0)"/>
+        <use href="#right-line" transform="translate(144 0)"/>
+        <use href="#right-line" transform="translate(168 0)"/>
+    </g>
+
+    <g fill="#a5b4fc" opacity=".6">
+        <circle cx="95" cy="85" r="2"/>
+        <circle cx="180" cy="340" r="2"/>
+        <circle cx="280" cy="65" r="1.5"/>
+        <circle cx="1050" cy="110" r="2"/>
+        <circle cx="1120" cy="380" r="2"/>
+        <circle cx="980" cy="430" r="1.5"/>
+    </g>
+
+</svg>

@@ -1,0 +1,1 @@
+<div class="space-y-4">@forelse($entries as $entry)<div class="rounded-lg border p-3"><p>{{ $entry->created_at }} · {{ $entry->channel }}</p><p class="whitespace-pre-wrap">{{ $entry->notes }}</p></div>@empty<p>No follow-up history.</p>@endforelse</div>

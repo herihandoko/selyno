@@ -1,0 +1,26 @@
+# Environment and secrets
+.env
+.env.*
+!.env.docker.example
+src/.env
+src/.env.*
+!src/.env.example
+
+# Laravel generated/runtime
+src/vendor/
+src/node_modules/
+src/public/build/
+src/storage/*.key
+src/storage/logs/*
+src/storage/framework/cache/*
+src/storage/framework/sessions/*
+src/storage/framework/views/*
+src/bootstrap/cache/*.php
+
+# Local Compose override: app uses host MySQL, not the mysql service
+compose.override.yaml
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

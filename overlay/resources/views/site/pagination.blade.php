@@ -1,0 +1,1 @@
+@if($paginator->hasPages())<nav class="hero-actions" aria-label="Pagination">@if(!$paginator->onFirstPage())<button class="button" wire:click="previousPage" type="button">←</button>@endif<span>{{ $paginator->currentPage() }} / {{ $paginator->lastPage() }}</span>@if($paginator->hasMorePages())<button class="button" wire:click="nextPage" type="button">→</button>@endif</nav>@endif

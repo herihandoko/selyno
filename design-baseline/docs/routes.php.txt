@@ -1,0 +1,50 @@
+// Merge into routes/web.php; do not replace existing routes. Preview only.
+use Illuminate\Support\Facades\Route;
+Route::view('/', 'pages.home');
+Route::view('/app', 'pages.dashboard');
+Route::view('/app/products', 'pages.workspace-products');
+Route::view('/app/usage', 'pages.usage');
+Route::view('/app/billing', 'pages.billing');
+Route::view('/app/api-keys', 'pages.api-keys');
+Route::view('/app/settings', 'pages.settings');
+Route::view('/products/monitor', 'pages.monitor');
+Route::view('/products', 'pages.products');
+Route::view('/preview/login', 'pages.login');
+Route::view('/preview/register', 'pages.register');
+Route::view('/products/flow', 'pages.flow');
+Route::view('/products/api', 'pages.api');
+Route::view('/products/hook', 'pages.hook');
+Route::view('/products/media', 'pages.media');
+Route::view('/products/notify', 'pages.notify');
+Route::view('/products/desk', 'pages.desk');
+Route::view('/products/forms', 'pages.forms');
+Route::view('/products/schedule', 'pages.schedule');
+Route::view('/products/reports', 'pages.reports');
+Route::view('/products/docs', 'pages.docs');
+Route::view('/products/sync', 'pages.sync');
+
+Route::view('/design-system', 'pages.design-system');
+
+Route::view('/preview/apps/monitor', 'pages.app-monitor');
+
+Route::view('/preview/apps/flow', 'pages.app-flow');
+
+Route::view('/preview/apps/media', 'pages.app-media');
+
+Route::view('/preview/apps/api', 'pages.app-api');
+Route::view('/preview/apps/hook', 'pages.app-hook');
+Route::view('/preview/apps/notify', 'pages.app-notify');
+Route::view('/preview/apps/desk', 'pages.app-desk');
+Route::view('/preview/apps/forms', 'pages.app-forms');
+Route::view('/preview/apps/schedule', 'pages.app-schedule');
+Route::view('/preview/apps/reports', 'pages.app-reports');
+Route::view('/preview/apps/docs', 'pages.app-docs');
+Route::view('/preview/apps/sync', 'pages.app-sync');
+Route::view('/preview/forgot-password', 'pages.forgot-password');
+Route::view('/preview/password-success', 'pages.password-success');
+Route::view('/preview/reset-password', 'pages.reset-password');
+Route::view('/preview/verify-email', 'pages.verify-email');
+Route::view('/preview/onboarding', 'pages.onboarding');
+
+// UI preview only; protect real CMS with authentication and authorization.
+Route::view('/preview/cms', 'pages.cms');

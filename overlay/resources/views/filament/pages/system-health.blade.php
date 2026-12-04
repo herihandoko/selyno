@@ -15,7 +15,7 @@
 @media(max-width:1100px){.selyno-health .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.selyno-health .sh-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="selyno-health" wire:poll.60s>
+<div class="selyno-health" wire:poll.60s.visible>
 @php
  $checks = $health['checks'];
  $metrics = $health['metrics'];
@@ -27,7 +27,7 @@
 <div class="sh-row"><p class="sh-muted">Monitor application readiness and background services.</p><x-filament::button type="button" wire:click="$refresh" wire:loading.attr="disabled">Refresh</x-filament::button></div>
 <section class="sh-card">
  <div class="sh-row"><div><p class="sh-muted">Service health overview</p><h2 class="sh-title {{ $healthy ? 'sh-good' : 'sh-bad' }}">{{ $healthy ? 'All monitored services operational' : 'Service attention required' }}</h2></div><span class="sh-status {{ $healthy ? 'sh-good' : 'sh-bad' }}"><span class="sh-dot"></span>{{ $healthy ? 'Healthy' : 'Degraded' }}</span></div>
- <p class="sh-muted">Last checked: {{ $health['checked_at'] }} · Auto-refresh every 60 seconds</p>
+ <p class="sh-muted">Last checked: {{ $health['checked_at'] }} · Auto-refresh every 60 seconds while this page is visible</p>
 </section>
 <h2 class="sh-title">Infrastructure services</h2>
 <div class="sh-grid">

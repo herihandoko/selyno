@@ -4,6 +4,8 @@ x-runtime: &runtime
   restart: unless-stopped
   working_dir: /var/www/html
   env_file: .env
+  environment:
+    XDG_CONFIG_HOME: /tmp
   volumes:
     - storage:/var/www/html/storage
   networks: [backend]

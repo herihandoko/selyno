@@ -24,3 +24,12 @@ compose.override.yaml
 .DS_Store
 .idea/
 .vscode/
+
+# Local backup and distribution files
+.ui-backups/
+SELYNO_Labs_Latest.zip
+
+# Database backups
+/backups/
+*.sql.gz
+*.sql.dump

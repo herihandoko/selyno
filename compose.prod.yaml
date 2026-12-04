@@ -1,0 +1,83 @@
+name: selyno-prod
+x-runtime: &runtime
+  image: selyno-app:production
+  restart: unless-stopped
+  working_dir: /var/www/html
+  env_file: .env
+  volumes:
+    - storage:/var/www/html/storage
+  networks: [backend]
+  depends_on:
+    mysql:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+services:
+  app:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile.prod
+      target: app
+    mem_limit: 768m
+  queue:
+    <<: *runtime
+    command: [php, artisan, 'queue:work', redis, '--sleep=3', '--tries=3', '--timeout=90', '--max-time=3600', '--memory=192']
+    stop_grace_period: 110s
+    mem_limit: 384m
+  scheduler:
+    <<: *runtime
+    command: [php, artisan, 'schedule:work']
+    mem_limit: 256m
+  nginx:
+    image: selyno-web:production
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile.prod
+      target: web
+    restart: unless-stopped
+    ports: ['127.0.0.1:8080:80']
+    volumes:
+      - storage:/var/www/html/storage:ro
+    networks: [backend]
+    depends_on: [app]
+    mem_limit: 128m
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:?required}
+      MYSQL_USER: ${DB_USERNAME:?required}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?required}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?required}
+    command: ['--innodb-buffer-pool-size=256M', '--max-connections=40']
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks: [backend]
+    mem_limit: 1024m
+    healthcheck:
+      test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: [redis-server, '--appendonly', 'yes', '--maxmemory', '128mb', '--maxmemory-policy', 'noeviction']
+    volumes:
+      - redis_data:/data
+    networks: [backend]
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  storage:
+  mysql_data:
+  redis_data:
+networks:
+  backend:
+    driver: bridge
